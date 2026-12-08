@@ -2,7 +2,9 @@
 
 The Location sections bind the native geo-hierarchy widget to the register's
 geo_lowest_level_value_id / geo_code_hierarchy_json (Master Data geo unit ids,
-P-codes: ET04, ET0404, ET040404, ET04040404). The document is
+Gen1's own codes since openg2p-data #97: ET04, ET0404, ET040404 or 100106,
+10101888001; they do not nest, so a level is read from the document, never
+from a code prefix). The document is
 ``{"hierarchy": [{"level_id": "l1", "level_mnemonic": "region",
 "level_value_id": "ET04", "level_value_mnemonic": "Oromia"}, ...],
 "lowest_level_value_id": ...}``; region_id ... kebele_id are filled from it so

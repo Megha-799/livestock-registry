@@ -31,10 +31,10 @@ Import configuration: shown as **Livestock intake** under Import from file (data
 | `surveyor_mobile_number` | Survey personnel (`ls_survey_personnel`), shown as "DA mobile number" | No | Text |
 | `supervisor_name` | Survey personnel (`ls_survey_personnel`) | No | Text |
 | `supervisor_mobile_number` | Survey personnel (`ls_survey_personnel`) | No | Text |
-| `region` | Location (`ls_livestock_location`) | No | Master Data geo unit id (P-code), for example ET04 |
-| `zone` | Location (`ls_livestock_location`) | No | Master Data geo unit id (P-code), for example ET0404; needs the region |
-| `woreda` | Location (`ls_livestock_location`) | No | Master Data geo unit id (P-code), for example ET040404; needs the zone |
-| `kebele` | Location (`ls_livestock_location`) | No | Master Data geo unit id (P-code), for example ET04040404; needs the woreda |
+| `region` | Location (`ls_livestock_location`) | No | Master Data geo unit id, for example ET04 |
+| `zone` | Location (`ls_livestock_location`) | No | Master Data geo unit id, for example ET0404; needs the region |
+| `woreda` | Location (`ls_livestock_location`) | No | Master Data geo unit id (Gen1 code), for example ET040404 or 100106; needs the zone |
+| `kebele` | Location (`ls_livestock_location`) | No | Master Data geo unit id (Gen1 code), for example 10101888001; needs the woreda. Gen1 codes do not nest and some are lower case (03113151299_pula_new): give them exactly as Master Data has them |
 | `latitude` | Location (`ls_livestock_location`) | No | Decimal degrees, -90 to 90; needs the longitude too |
 | `longitude` | Location (`ls_livestock_location`) | No | Decimal degrees, -180 to 180; needs the latitude too |
 | `ear_tag_id` | Livestock details (`ls_animal_details`) | Conditional | ET followed by exactly 10 digits, for example ET0000000013. Required when the species needs an ear tag |

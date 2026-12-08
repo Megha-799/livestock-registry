@@ -28,8 +28,9 @@ class G2PAdminArea:
     woreda: Mapped[str] = mapped_column(String, nullable=True)
     kebele: Mapped[str] = mapped_column(String, nullable=True)
 
-    # The Master Data geo unit ids behind the names (P-codes: ET04, ET0404,
-    # ET040404, ET04040404). The Location sections' geo-hierarchy widget
+    # The Master Data geo unit ids behind the names (Gen1 codes since
+    # openg2p-data #97: ET04, ET0404, ET040404 or 100106, 10101888001; they do
+    # not nest). The Location sections' geo-hierarchy widget
     # writes the register's geo_lowest_level_value_id / geo_code_hierarchy_json;
     # these are filled from that document on save (admin_area_sync), the names
     # above from Master Data, and the names stay what approver routing, alerts,

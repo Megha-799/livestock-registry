@@ -33,12 +33,14 @@
 {% if 'longitude' in number and (number['longitude'] < -180 or number['longitude'] > 180) %}{{ fail('column longitude must be between -180 and 180, got ' ~ cell.get('longitude')) }}{% endif %}
 {% if ('latitude' in number) != ('longitude' in number) %}{{ fail('columns latitude and longitude must be given together') }}{% endif %}
 
-{#- The administrative units are Master Data geo unit ids (P-codes: ET04, ET0404, ET040404, ET04040404),
-    as the staff portal's geo-hierarchy widget writes them; geo_code_hierarchy_json carries the chain and
-    the registry fills the names from Master Data on save. A level needs the level above it. -#}
+{#- The administrative units are Master Data geo unit ids, Gen1's own codes since openg2p-data #97
+    (region ET04, zone ET0404, woreda ET040404 or 100106, kebele 10101888001), as the staff portal's
+    geo-hierarchy widget writes them; geo_code_hierarchy_json carries the chain and the registry fills the
+    names from Master Data on save. A level needs the level above it. Only an ET-style code is upper-cased
+    (et04 -> ET04): some Gen1 kebele ids are lower case (03113151299_pula_new) and must stay as they are. -#}
 {% set geo = {} %}
 {% set hierarchy = [] %}
-{% for level_id, level in [('l1', 'region'), ('l2', 'zone'), ('l3', 'woreda'), ('l4', 'kebele')] %}{% set code = cell.get(level, '') | upper %}{% if code %}
+{% for level_id, level in [('l1', 'region'), ('l2', 'zone'), ('l3', 'woreda'), ('l4', 'kebele')] %}{% set raw = cell.get(level, '') | trim %}{% set code = (raw | upper) if (raw[:2] | lower == 'et' and raw[2:].isdigit()) else raw %}{% if code %}
   {% if hierarchy | length != loop.index0 %}{{ fail('column ' ~ level ~ ' needs the level above it, got ' ~ code) }}{% endif %}
   {% set _ = geo.update({level ~ '_id': code}) %}
   {% set _ = hierarchy.append({'level_id': level_id, 'level': level, 'level_mnemonic': level, 'level_value_id': code}) %}

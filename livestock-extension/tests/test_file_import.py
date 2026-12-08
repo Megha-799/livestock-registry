@@ -263,6 +263,15 @@ def test_location_stops_at_the_deepest_level_given_and_numbers_become_numbers():
     assert 'woreda_id' not in location and location['latitude'] == -9.5 and location['longitude'] == 38.0
 
 
+def test_gen1_location_codes_are_kept_as_given():
+    # openg2p-data #97: Gen1 codes do not nest and some kebele ids are lower case.
+    location = render({**BASE, 'region': ' et03 ', 'zone': 'ET0311', 'woreda': '31512',
+                       'kebele': '03113151299_pula_new'})['ls_livestock_location'][0]
+    assert [h['level_value_id'] for h in location['geo_code_hierarchy_json']['hierarchy']] == [
+        'ET03', 'ET0311', '31512', '03113151299_pula_new']
+    assert location['kebele_id'] == location['geo_lowest_level_value_id'] == '03113151299_pula_new'
+
+
 @pytest.mark.parametrize('change,message', [
     ({'farmer_id': 'FR-1'}, 'column farmer_id'),
     ({'farmer_id': ''}, 'column farmer_id'),

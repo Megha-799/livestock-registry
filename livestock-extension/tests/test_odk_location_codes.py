@@ -72,18 +72,32 @@ def test_v7_form_submission_builds_the_hierarchy():
         chain = [location[f'{level}_code'] for level in LEVELS]
         for level, code in zip(LEVELS, chain):
             assert code in codes[level], f'{code} is not in {level}_odk.csv'
-        assert all(child.startswith(parent) for parent, child in zip(chain, chain[1:]))
+        # Each answer is a child of the one above it in the lists (not by code
+        # prefix: Gen1 codes do not nest, e.g. kebele 50106888006 is in woreda ET050105).
+        parents = {level: {row['name']: row.get(parent) for row in media(level)}
+                   for level, parent in zip(LEVELS[1:], LEVELS)}
+        assert all(parents[level][child] == parent
+                   for level, parent, child in zip(LEVELS[1:], chain, chain[1:]))
         row = render(location)['ls_livestock_location'][0]
         assert [h['level_value_id'] for h in row['geo_code_hierarchy_json']['hierarchy']] == chain
         assert row['geo_lowest_level_value_id'] == chain[-1]
 
 
-def test_every_place_hangs_under_a_listed_parent_with_a_prefixed_code():
+def test_every_place_hangs_under_a_listed_parent():
+    # The cascade filters on the parent column, never on a code prefix: the
+    # Gen1 geography (openg2p-data #97) does not nest its codes.
     codes = {level: {row['name'] for row in media(level)} for level in LEVELS}
     for level, parent_level in zip(LEVELS[1:], LEVELS):
         for row in media(level):
             assert row[parent_level] in codes[parent_level], row
-            assert row['name'].startswith(row[parent_level]), row
+
+
+def test_the_lists_are_the_gen1_geography():
+    kebeles = {row['name']: row for row in media('kebele')}
+    # Riqe (Afdem, Siti, Somali): a Gen1 kebele code that does not start with its woreda's.
+    assert kebeles['50106888006']['woreda'] == 'ET050105'
+    assert kebeles['50106888006']['label'] == 'Riqe'
+    assert 'ET05010508' not in kebeles
 
 
 def test_codes_are_unique_and_no_label_repeats_under_one_parent():

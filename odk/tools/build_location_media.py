@@ -6,8 +6,10 @@
 
 The pack (Centre-for-Open-Societal-Systems/openg2p-data, packs/ETH-OAN) is what
 New Dev Master Data is seeded from, so the choice names are the Master Data geo
-unit ids (P-codes: region ET01, zone ET0101, woreda ET010101, kebele
-ET01010101) and the labels are the unit names. The form's four questions are
+unit ids (Gen1's own codes since openg2p-data #97: region ET01, zone ET0101,
+woreda ET010101 or 100106, kebele 10101888001; they do not nest, so a list's
+parent column, never a code prefix, links a place to the one above it) and the
+labels are the unit names. The form's four questions are
 region_code, zone_code, woreda_code and kebele_code, plus a hidden
 location_source = mds, which is what odk_to_livestock_intake.j2 reads to build
 the Master Data hierarchy. The lists are attached to the form in Central as
@@ -34,7 +36,7 @@ import openpyxl
 REPO = Path(__file__).resolve().parents[2]
 FORM = REPO / "odk/livestock_registry.xlsx"
 MEDIA = REPO / "odk/media"
-VERSION = "v7"
+VERSION = "v12"
 LEVELS = {"l1": "region", "l2": "zone", "l3": "woreda", "l4": "kebele"}
 PARENT = {"region": None, "zone": "region", "woreda": "zone", "kebele": "woreda"}
 LISTS = {"region": "region_odk.csv", "zone": "zone_odk.csv", "woreda": "woreda_odk.csv", "kebele": "kebele_odk.csv"}

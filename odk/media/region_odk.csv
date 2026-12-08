@@ -2,14 +2,14 @@ name,label
 ET01,Tigray
 ET02,Afar
 ET03,Amhara
-ET04,Oromia
-ET05,Somali
-ET06,Benishangul-Gumuz
+ET04,Oromiya
+ET05,Ethiopia Somali
+ET06,Benishangul Gumuz
 ET07,Central Ethiopia
-ET08,South Ethiopian
-ET11,South West Ethiopia
+ET08,South Ethiopia
+ET11,South West Ethiopia People
 ET12,Gambela
-ET13,Harari
+ET13,Hareri
 ET14,Addis Ababa
-ET15,Dire Dawa
+ET15,Dire Dawa Astedadar
 ET16,Sidama

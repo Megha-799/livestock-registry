@@ -24,7 +24,7 @@
     "region_code": "ET04",
     "zone_code": "ET0401",
     "woreda_code": "ET040101",
-    "kebele_code": "ET04010138",
+    "kebele_code": "40101888034",
     "location_source": "mds"
    },
    "meta": {
@@ -150,7 +150,7 @@
     "region_code": "ET05",
     "zone_code": "ET0501",
     "woreda_code": "ET050105",
-    "kebele_code": "ET05010508",
+    "kebele_code": "50106888006",
     "location_source": "mds"
    },
    "meta": {
@@ -276,7 +276,7 @@
     "region_code": "ET04",
     "zone_code": "ET0401",
     "woreda_code": "ET040103",
-    "kebele_code": "ET04010325",
+    "kebele_code": "40103888024",
     "location_source": "mds"
    },
    "meta": {
@@ -402,7 +402,7 @@
     "region_code": "ET05",
     "zone_code": "ET0502",
     "woreda_code": "ET050202",
-    "kebele_code": "ET05020207",
+    "kebele_code": "50202888004",
     "location_source": "mds"
    },
    "meta": {
@@ -551,7 +551,7 @@
     "region_code": "ET04",
     "zone_code": "ET0401",
     "woreda_code": "ET040106",
-    "kebele_code": "ET04010612",
+    "kebele_code": "40106888010",
     "location_source": "mds"
    },
    "meta": {

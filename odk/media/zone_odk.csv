@@ -1,126 +1,132 @@
 name,label,region
-ET0101,North Western,ET01
-ET0102,Central,ET01
-ET0103,Eastern,ET01
-ET0104,Southern,ET01
-ET0105,Western,ET01
-ET0106,South Eastern,ET01
-ET0107,Mekelle,ET01
-ET0201,Awsi /Zone 1,ET02
-ET0202,Kilbati /Zone2,ET02
-ET0203,Gabi /Zone 3,ET02
-ET0204,Fanti /Zone 4,ET02
-ET0205,Hari /Zone 5,ET02
-ET0206,Mahi /Zone 6,ET02
-ET0301,North Gondar,ET03
-ET0302,South Gondar,ET03
-ET0303,North Wello,ET03
-ET0304,South Wello,ET03
-ET0305,North Shewa (AM),ET03
-ET0306,East Gojam,ET03
-ET0307,West Gojam,ET03
-ET0308,Wag Hamra,ET03
+1402,Addis Ketema Subcity,ET14
+1403,Kolfe Keraniyo Subcity,ET14
+1404,Lideta Subcity,ET14
+1405,Kerkos Subcity,ET14
+1406,Arada Subcity,ET14
+1407,Yeka Subcity,ET14
+1408,Bole Subcity,ET14
+1409,Nifas Slik Lafto Subcity,ET14
+1410,Akaki Kaliti Subcity,ET14
+1411,Lemi kura,ET14
+1501,Dire Dawa,ET15
+313,Dessie Town Administration,ET03
+314,Gondar Ketema Liyu Zone,ET03
+421,Adama Liyu Zone,ET04
+422,Asela Liyu Zone,ET04
+423,Bishoftu Liyu Zone,ET04
+425,Dukam Liyu Zone,ET04
+428,Nekemte Liyu Zone,ET04
+429,Jimma Liyu,ET04
+431,Shashamane Liyu Zone,ET04
+433,Robe Liyu Zone,ET04
+434,Ambo City Admin,ET04
+435,Batu Liyu Zone,ET04
+436,Modjo Liyu Zone,ET04
+437,Holeta Liyu Zone,ET04
+438,Woliso Liyu Zone,ET04
+439,Bishan Guracha Liyu Zone,ET04
+705,Ari Zone,ET08
+707,Gardula,ET08
+711,korey,ET08
+713,Dilla City Admin,ET08
+801,Hawassa City Admnistration,ET16
+802,Sidama Semenawi Zone,ET16
+803,Sidama Mehal Zone,ET16
+804,Sidama Debubawi Zone,ET16
+805,Sidama Misrakawi Zone,ET16
+ET0101,Semen Mirab,ET01
+ET0102,Mehakelawi,ET01
+ET0103,Misrakawi,ET01
+ET0104,Debubawi,ET01
+ET0105,Mirabawi,ET01
+ET0106,Debub Misrak,ET01
+ET0107,Mekele,ET01
+ET0201,Zone 1(Awsiresu),ET02
+ET0202,Zone 2 (Kelbetiresu),ET02
+ET0203,Zone 3 (Gebiresu),ET02
+ET0204,Zone 4 (Fentiresu),ET02
+ET0205,Zone 5 (Hari Resu),ET02
+ET0206,Zone 6,ET02
+ET0301,Semen Gonder,ET03
+ET0302,Debub Gonder,ET03
+ET0303,Semen Wello,ET03
+ET0304,Debub Wello,ET03
+ET0305,Semen Shewa,ET03
+ET0306,Misrak Gojjam,ET03
+ET0307,Mirab Gojjam,ET03
+ET0308,Waghimra,ET03
 ET0309,Awi,ET03
-ET0310,Oromia,ET03
-ET0311,Central Gondar,ET03
-ET0312,West Gondar,ET03
-ET0313,North Gojam,ET03
-ET0314,Bahir Dar,ET03
-ET0401,West Wellega,ET04
-ET0402,East Wellega,ET04
-ET0403,Ilu Aba Bora,ET04
+ET0310,Oromiya Liyu Zone,ET03
+ET0311,Maekelawi Gonder,ET03
+ET0312,Mirab Gonder,ET03
+ET0313,Semen Gojjam,ET03
+ET0314,Bahir Dar Liyu,ET03
+ET0401,Mirab Wollega,ET04
+ET0402,Misrak Wollega,ET04
+ET0403,Ilu Ababor,ET04
 ET0404,Jimma,ET04
-ET0405,West Shewa,ET04
-ET0406,North Shewa (OR),ET04
-ET0407,East Shewa,ET04
+ET0405,Mirab Shewa,ET04
+ET0406,Semen Shewa,ET04
+ET0407,Misrak Shewa,ET04
 ET0408,Arsi,ET04
-ET0409,West Hararge,ET04
-ET0410,East Hararge,ET04
-ET0411,Bale,ET04
+ET0409,Mirab Hararghe,ET04
+ET0410,Misrak Hararge,ET04
+ET0411,Merab Bale,ET04
 ET0412,Borena,ET04
-ET0413,South West Shewa,ET04
+ET0413,Debub Mirab Shewa,ET04
 ET0414,Guji,ET04
-ET0415,West Guji,ET04
+ET0415,Mirab Guji,ET04
 ET0416,Buno Bedele,ET04
-ET0417,West Arsi,ET04
-ET0418,Kelem Wellega,ET04
-ET0419,Horo Gudru Wellega,ET04
-ET0420,Shager,ET04
-ET0421,East Bale,ET04
-ET0422,East Borena,ET04
-ET0423,Bishoftu Liyu Zone,ET04
-ET0425,Dukam Liyu Zone,ET04
-ET0428,Nekemte Liyu Zone,ET04
-ET0429,Jimma Liyu,ET04
-ET0431,Shashamane Liyu Zone,ET04
-ET0433,Robe Liyu Zone,ET04
-ET0434,Ambo City Admin,ET04
-ET0435,Batu Liyu Zone,ET04
-ET0436,Modjo Liyu Zone,ET04
-ET0437,Holeta Liyu Zone,ET04
-ET0438,Woliso Liyu Zone,ET04
-ET0439,Bishan Guracha Liyu Zone,ET04
+ET0417,Mirab Arsi,ET04
+ET0418,Kelem Wollega,ET04
+ET0419,Horo Guduru Wollega,ET04
+ET0420,Shagar,ET04
+ET0421,Misrak Bale,ET04
+ET0422,Misrak Borena,ET04
 ET0501,Siti,ET05
 ET0502,Fafan,ET05
-ET0503,Jarar,ET05
+ET0503,Jerer,ET05
 ET0504,Erer,ET05
 ET0505,Korahe,ET05
-ET0506,Shabelle,ET05
-ET0507,Doolo,ET05
+ET0506,Shebele,ET05
+ET0507,Dollo,ET05
 ET0508,Afder,ET05
-ET0509,Liban,ET05
+ET0509,Liben,ET05
 ET0510,Nogob,ET05
-ET0511,Daawa,ET05
+ET0511,Dawa,ET05
 ET0602,Metekel,ET06
 ET0603,Assosa,ET06
-ET0604,Kamashi,ET06
-ET0605,Mao Komo Special,ET06
-ET0701,Guraghe,ET07
+ET0604,Kemashi,ET06
+ET0605,Mao Ena Komo,ET06
+ET0701,Gurage,ET07
 ET0702,Hadiya,ET07
 ET0703,Kembata,ET07
-ET0704,East Guraghe,ET07
-ET0705,Kebena Special,ET07
-ET0706,Mareko Special,ET07
-ET0707,Tembaro Special,ET07
-ET0711,korey,ET07
-ET0713,Dilla City Admin,ET07
+ET0704,Misrak Gurage,ET07
+ET0705,Kabena Liyu,ET07
+ET0706,Mareko Liyu,ET07
+ET0707,Tembaro Leyu,ET07
 ET0714,Halaba,ET07
-ET0720,Siltie,ET07
+ET0720,Silte,ET07
 ET0724,Yem,ET07
-ET0801,Wolayita,ET08
+ET0801,Welayta,ET08
 ET0802,Gamo,ET08
 ET0803,Gofa,ET08
-ET0804,Basketo,ET08
-ET0805,South Omo Agr,ET08
+ET0804,Basketo Special,ET08
 ET0806,Alle,ET08
-ET0807,Derashe,ET08
-ET0808,Amaro,ET08
 ET0809,Konso,ET08
-ET0810,Burji,ET08
+ET0810,Burji Liyu,ET08
 ET0811,Gedeo,ET08
-ET0812,South Omo Pas,ET08
+ET0812,Debub Omo,ET08
 ET1101,Sheka,ET11
 ET1102,Kefa,ET11
 ET1103,Bench Sheko,ET11
-ET1104,Dawuro,ET11
-ET1105,Mirab Omo,ET11
+ET1104,Dawro,ET11
+ET1105,Merab Omo,ET11
 ET1106,Konta,ET11
-ET1201,Nuwer,ET12
-ET1202,Agnewak,ET12
-ET1203,Majang,ET12
-ET1204,Itang Special woreda,ET12
-ET1301,Harari,ET13
-ET1401,Addis Ababa,ET14
-ET1402,Addis Ketema Subcity,ET14
-ET1403,Kolfe Keraniyo Subcity,ET14
-ET1404,Lideta Subcity,ET14
-ET1405,Kerkos Subcity,ET14
-ET1406,Arada Subcity,ET14
-ET1407,Yeka Subcity,ET14
-ET1408,Bole Subcity,ET14
-ET1409,Nifas Slik Lafto Subcity,ET14
-ET1410,Akaki Kaliti Subcity,ET14
-ET1411,Lemi kura,ET14
-ET1501,Dire Dawa urban,ET15
-ET1502,Dire Dawa rural,ET15
-ET1600,Sidama,ET16
+ET1201,Newer,ET12
+ET1202,Angewak,ET12
+ET1203,Mejenger,ET12
+ET1204,Itang Special,ET12
+ET1301,Hareri,ET13
+ET1401,Gulele Subcity,ET14
