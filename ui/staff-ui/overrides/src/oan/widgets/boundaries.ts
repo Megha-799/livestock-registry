@@ -130,3 +130,35 @@ export function loadBoundaries(url: string): Promise<BoundaryUnit[]> {
     }
     return units;
 }
+
+/**
+ * The polygons of a chosen location, by its Master Data id (its P-code). P-codes
+ * nest, so a region or zone is the units whose code starts with its own; a unit
+ * below the polygon level (a kebele) is the unit whose code starts its own, the
+ * longest such one. None when the id matches nothing.
+ */
+export function unitsOf(units: BoundaryUnit[], id: string, pcodeProperty = 'pcode'): BoundaryUnit[] {
+    if (!id) return [];
+    const code = (unit: BoundaryUnit) => String(unit.properties[pcodeProperty] ?? '');
+    const within = units.filter((unit) => code(unit) !== '' && code(unit).startsWith(id));
+    if (within.length) return within;
+    let best: BoundaryUnit | null = null;
+    for (const unit of units) {
+        const own = code(unit);
+        if (own && id.startsWith(own) && (!best || own.length > code(best).length)) best = unit;
+    }
+    return best ? [best] : [];
+}
+
+/** One box around the units: [west, south, east, north], or null for none. */
+export function extent(units: BoundaryUnit[]): [number, number, number, number] | null {
+    if (!units.length) return null;
+    const box: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const { bbox } of units) {
+        box[0] = Math.min(box[0], bbox[0]);
+        box[1] = Math.min(box[1], bbox[1]);
+        box[2] = Math.max(box[2], bbox[2]);
+        box[3] = Math.max(box[3], bbox[3]);
+    }
+    return box;
+}

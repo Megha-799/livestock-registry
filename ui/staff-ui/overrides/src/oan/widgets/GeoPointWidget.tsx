@@ -10,7 +10,8 @@ import {
     useWidgetContext,
     type WidgetRootState,
 } from '@openg2p/registry-widgets';
-import { loadBoundaries, unitAt } from './boundaries';
+import { extent, loadBoundaries, unitAt, unitsOf } from './boundaries';
+import { fitBox, project, TILE, unproject } from './mercator';
 
 type Config = Record<string, any>;
 
@@ -28,7 +29,6 @@ type HierarchyEntry = {
 };
 type Handler = (service: string, endpoint: string, method: string, params: Record<string, unknown>) => Promise<unknown>;
 
-const TILE = 256;
 const DEFAULTS = {
     tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '© OpenStreetMap contributors',
@@ -51,20 +51,6 @@ const LABELS: Record<string, string> = {
     oan_map_altitude: 'Altitude (m)',
     oan_map_outside: 'The pin is outside the country. Place it at the record location.',
     oan_map_no_boundaries: 'The location could not be filled from the map. Choose it in the location fields.',
-};
-
-// Web Mercator, in pixels of a world 256 * 2^zoom wide.
-const project = (lat: number, lon: number, zoom: number) => {
-    const world = TILE * 2 ** zoom;
-    const sin = Math.min(Math.max(Math.sin((lat * Math.PI) / 180), -0.9999), 0.9999);
-    return { x: ((lon + 180) / 360) * world, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * world };
-};
-
-const unproject = (x: number, y: number, zoom: number) => {
-    const world = TILE * 2 ** zoom;
-    const lon = (x / world) * 360 - 180;
-    const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / world))) * 180) / Math.PI;
-    return { lat, lon: ((((lon + 180) % 360) + 360) % 360) - 180 };
 };
 
 const num = (value: unknown): number | null => {
@@ -171,7 +157,9 @@ async function elevationAt(urlTemplate: string, lat: number, lon: number): Promi
  * P-code, its chain from the country down is read from Master Data, and the
  * chain is saved where the geo hierarchy widget keeps it. That widget then
  * shows it and asks only for the levels below (the kebele, which has no
- * polygons). Where there is no polygon, nothing is filled.
+ * polygons). Where there is no polygon, nothing is filled. The other way round,
+ * choosing a location in the geo hierarchy widget moves the map to that area
+ * (a kebele: its woreda), unless the pin is already inside it.
  *
  * Section metadata:
  *   widget: "oan-geo-point"
@@ -276,6 +264,7 @@ export function GeoPointWidget({ config }: { config: Config }) {
 
     // The location hierarchy under the pin, saved for the geo hierarchy widget.
     const boundaries = format.boundaries as Boundaries | undefined;
+    const pinChose = useRef<string | null>(null);
     const fillLocation = useCallback(
         async (point: { lat: number; lon: number }) => {
             if (!boundaries?.url || !paths.hierarchy || !dataSourceRequestHandler) return;
@@ -296,6 +285,8 @@ export function GeoPointWidget({ config }: { config: Config }) {
                     return;
                 }
                 setStatus(chain.slice(1).map((entry) => entry.level_value_mnemonic).join(' / '));
+                // The map need not follow a location the pin itself chose.
+                pinChose.current = last.level_value_id;
                 const raw = getValueByPath(values, paths.hierarchy) ?? getValueByPath(schemaData ?? {}, paths.hierarchy);
                 // The same unit as before: keep what was chosen below it.
                 if (parseHierarchy(raw).some((entry) => entry.level_value_id === last.level_value_id)) return;
@@ -314,6 +305,33 @@ export function GeoPointWidget({ config }: { config: Config }) {
         },
         [boundaries, dataSourceRequestHandler, dispatch, label, paths.hierarchy, paths.location, schemaData, values],
     );
+
+    // The location chosen in the geo hierarchy widget (its deepest level so far):
+    // show that area. Not when the pin chose it, and not when the pin is already
+    // inside it, so a stored pin stays in view.
+    const chosenChain = paths.hierarchy
+        ? parseHierarchy(getValueByPath(values, paths.hierarchy) ?? getValueByPath(schemaData ?? {}, paths.hierarchy))
+        : [];
+    const chosen = chosenChain[chosenChain.length - 1]?.level_value_id ?? '';
+    const latest = useRef({ lat, lon, width });
+    latest.current = { lat, lon, width };
+    useEffect(() => {
+        if (!chosen || !boundaries?.url || chosen === pinChose.current) return;
+        let live = true;
+        loadBoundaries(boundaries.url)
+            .then((units) => {
+                const box = extent(unitsOf(units, String(chosen), boundaries.pcodeProperty ?? 'pcode'));
+                if (!live || !box) return;
+                const { lat: pinLat, lon: pinLon, width: mapWidth } = latest.current;
+                if (pinLat !== null && pinLon !== null && pinLon >= box[0] && pinLon <= box[2] && pinLat >= box[1] && pinLat <= box[3]) return;
+                setView(fitBox(box, mapWidth, Number(format.height), Number(format.minZoom), Number(format.pinZoom)));
+            })
+            .catch(() => undefined);
+        return () => {
+            live = false;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [chosen, boundaries?.url, boundaries?.pcodeProperty]);
 
     const pin = useCallback(
         async (point: { lat: number; lon: number }, altitude: number | null = null) => {
