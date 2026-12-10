@@ -1,4 +1,5 @@
 import { widgetRegistry } from '@openg2p/registry-widgets';
+import { installCalendarPopupFix } from './calendarPopup';
 import { AgeWidget } from './AgeWidget';
 import { AnimalPickerWidget } from './AnimalPickerWidget';
 import { FilteredSelectWidget, OanSelectWidget } from './FilteredSelectWidget';
@@ -20,3 +21,7 @@ widgetRegistry.register({ widget: 'oan-filtered-select', component: FilteredSele
 widgetRegistry.register({ widget: 'oan-vaccine-select', component: FilteredSelectWidget as never });
 // Vaccination dialog: Next Due Date from the vaccination date and the vaccine's interval.
 widgetRegistry.register({ widget: 'oan-next-due-date', component: NextDueDateWidget as never });
+
+// Date fields in table dialogs: the calendar opens over the page instead of being cut off
+// by the dialog's scrolling body (calendarPopup.ts).
+installCalendarPopupFix();
