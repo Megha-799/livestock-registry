@@ -245,8 +245,10 @@ class G2PRegisterDomainServiceLivestock(AuditSnapshotMixin, G2PRegisterDomainSer
         await refresh_total_animals(session, register_row.internal_record_id)
 
     async def _link_local_farmer(self, livestock, session) -> None:
-        from ...farmer_reference.link import link_local_farmer
-        await link_local_farmer(session, _extension_models().G2PRegisterFarmer, livestock)
+        from ...farmer_reference.link import fill_farmer_name, link_local_farmer
+        farmer_model = _extension_models().G2PRegisterFarmer
+        await link_local_farmer(session, farmer_model, livestock)
+        await fill_farmer_name(session, farmer_model, livestock)
 
     def construct_search_text(self, payload: dict, extra: list[str] = None) -> str:
         _logger.info("Constructing search text for livestock record")
