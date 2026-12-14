@@ -48,7 +48,13 @@ def test_intake_tab_is_a_translated_key():
     key = re.search(r'SET "tab_label" = \'([^\']+)\'', SQL).group(1)
     assert KEY.match(key)
     assert translations()[key] == "Livestock intake"
-    assert translations()["livestock_livestock_tab"] == "Livestock"
+    assert translations()["livestock_livestock_tab"] == "Farmer and holding"
+
+
+def test_record_tabs_have_different_names():
+    """G2R-841: the farmer/holding tab and the animals tab were both "Livestock"."""
+    shown = translations()
+    assert shown["livestock_livestock_tab"] != "Livestock"
 
 
 def test_list_headers_and_status_codes_are_translated():
